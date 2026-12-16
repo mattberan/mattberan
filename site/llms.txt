@@ -20,7 +20,7 @@ Matt Beran helps IT teams skip the painful detours. He connects practitioners ac
 
 - [Home](https://mattberan.com/): Projects, communities, presentations, videos, podcast, and resources
 - [Laws of UX](https://mattberan.com/lawsofUX/): Reference guide to 22 UX principles with taglines and explanations
-- [Should We Fear AI?](https://mattberan.com/should-we-fear-ai/): Plain-language take on AI for non-technical readers: hype, real risks, real benefits, and what you can do
+- [Should We Fear AI?](https://mattberan.com/ai-fear): Plain-language take on AI for non-technical readers: hype, real risks, real benefits, and what you can do
 - [IT Industry Forums](https://mattberan.com/itindustryforums/): Vertical-specific peer forums for IT leaders; public sector launched, more industries coming
 
 ## Projects
