@@ -38,12 +38,23 @@
   article ul li { margin-bottom: 12px; }
   article strong { font-weight: 700; }
   .closing { font-style: italic; }
+  header { flex-wrap: wrap; gap: 12px; }
+  .share { display: flex; gap: 8px; align-items: center; }
+  .share a, .share button { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: var(--text); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; line-height: 1.2; transition: border-color 0.15s, color 0.15s; }
+  .share a:hover, .share button:hover { border-color: var(--accent); color: var(--accent); }
+  .share svg { flex-shrink: 0; }
+  @media (max-width: 420px) { .share .label-long { display: none; } }
+  @media print { header, footer { display: none; } }
   @media (max-width: 520px) { article h1 { font-size: 1.9rem; } article h2 { font-size: 1.25rem; } }
 </style>
 </head>
 <body>
 <header>
   <a href="/" class="home-link">&larr; Matt Beran</a>
+  <div class="share">
+    <button type="button" id="copyLink" data-track="ai-fear-copy-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span id="copyLabel">Copy link</span></button>
+    <a href="/ai-fear/Should-We-Fear-AI.pdf" download="Should-We-Fear-AI.pdf" data-track="ai-fear-download-pdf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download<span class="label-long"> PDF</span></span></a>
+  </div>
 </header>
 
 <article>
@@ -121,6 +132,32 @@
   <p>&copy; Matt Beran</p>
 </footer>
 
+<script>
+  (function () {
+    var btn = document.getElementById('copyLink'), label = document.getElementById('copyLabel');
+    var url = 'https://mattberan.com/ai-fear';
+    function done(ok) {
+      label.textContent = ok ? 'Copied' : 'Copy failed';
+      setTimeout(function () { label.textContent = 'Copy link'; }, 2000);
+    }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t); done(ok);
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { done(true); }, fallback);
+      else fallback();
+    });
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-track]');
+      if (!el || !window.goatcounter || !window.goatcounter.count) return;
+      window.goatcounter.count({ path: el.dataset.track, event: true });
+    });
+  })();
+</script>
 <script data-goatcounter="https://mattberan.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
