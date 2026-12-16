@@ -13,6 +13,11 @@
       "source": "/should-we-fear-ai/",
       "destination": "/ai-fear",
       "permanent": true
+    },
+    {
+      "source": "/ai-fear/",
+      "destination": "/ai-fear",
+      "permanent": true
     }
   ]
 }
